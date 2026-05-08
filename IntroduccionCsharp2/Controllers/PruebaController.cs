@@ -1,4 +1,6 @@
-﻿using System;
+﻿using IntroduccionCsharp2.Models;
+using IntroduccionCsharp2.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -30,6 +32,23 @@ namespace IntroduccionCsharp2.Controllers
 
             return View();
         }
+
+
+        public ActionResult Calculos(OperasBas op)
+        {
+            op.Suma();
+            return View(op);
+        }
+
+
+        public ActionResult MuestraPeliculas()
+        {
+            var PeliculaService = new PeliculaService();
+            var model = PeliculaService.ObtenerPelicula();
+
+            return View(model);
+        }
+
 
     }
 }
